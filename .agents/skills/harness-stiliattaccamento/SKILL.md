@@ -1,7 +1,7 @@
 ---
 name: harness-stiliattaccamento
 extends: a-harness
-version: 1.0.0
+version: 1.2.0
 extends-version: 1.11.7
 description: >-
   Delta harness per Stili di Attaccamento: target Makefile reali dello stack
@@ -34,7 +34,7 @@ Sede L2: `.agents/skills/` (canone HAL: `.agents/skills/{dominio}-{progetto}/`).
 | Progress | `docs/product/agent-progress.md` (append-only) |
 | Learnings | `docs/product/session-learnings.md` |
 | Harness changelog | `docs/harness-CHANGELOG.md` |
-| Freeze | non creato — profilo creator (solo `/steward`) |
+| Freeze | `docs/product/harness-freeze.md` (creata 2026-12-04) |
 | Features | `docs/` (specifiche), `jtbd/` (personas/job stories) |
 
 ## Target Makefile (adattatori reali)
@@ -61,6 +61,9 @@ Sede L2: `.agents/skills/` (canone HAL: `.agents/skills/{dominio}-{progetto}/`).
    quindi il drift non è verificato in-place: il restage è delegato all'hook
    `scripts/git-hooks/` (pre-commit) e la rigenerazione a `make sync-assets`.
    Un check non distruttivo (copia temporanea) è un candidato `/steward`.
+4. **perf non idempotente (storico)** → risolto: guardia di idempotenza in
+   `scripts/inject-search.js` (steward 2026-12-04); il pre-commit hook non assorbe più
+   +2 tag/pagina. Deduplica dei tag accumulati (72/pagina) NON eseguita: decisione owner.
 3. **Ordine pipeline vincolante** (checklist di progetto): tutti gli inject →
    `minify:static` → `build:search`; `build:search` indicizza l'HTML finale.
    Invertire reintroduce drift. Dopo modifiche CSS/JS/templates: bump
@@ -89,14 +92,18 @@ SEO/GEO · Media generativi · Delivery PWA · Harness**.
   UI → `uiux-designer`.
 - Nessun override su TDD/DDD: segui L1.
 
-## Prerequisiti gate e2e (ambiente, non Makefile)
+## Stato gate e2e (aggiornato 2026-12-04)
 
-- Browser: `npx playwright install` — sul server mancano firefox/webkit (solo chromium).
-- Porta 8090: liberarla da processi esterni. Il config Playwright usa
-  `reuseExistingServer: !CI`: se un'app non legata al repo ascolta già su 8090
-  (rilevato: "Qualità Aria — AQ MiniApp" il 2026-12-03), i test girano contro il
-  contenuto sbagliato e falliscono falsi (timeout `#navLinks`).
-- Stato al bootstrap: `test-e2e` **non verde per ambiente**; unit/int/check-standards/check-seo verdi.
+- `test-e2e` **VERDE**: 108 passed (chromium + firefox + Mobile Chrome via
+  `PW_ARGS` default; axe 5 pagine + 31 spec × 3 progetti).
+- Porta: `E2E_PORT` nel config (default 8090; il gate usa **8234** per evitare
+  la collisione storica con un'app esterna che `reuseExistingServer` riusava).
+- Webkit: escluso dai default (deps di sistema assenti; senza password sudo).
+  Matrice completa: `PW_ARGS='' E2E_PORT=8234 make test-e2e` dopo
+  `npx playwright install webkit && sudo npx playwright install-deps webkit`.
+- a11y risolta: submenu `visibility:hidden` + contrasto SurveyJS
+  (`--sjs-primary-backcolor` override) — dettagli in `docs/harness-CHANGELOG.md`.
+- Nota: `test-e2e` con stamp verde <60 min fa è DEFERRED by design (throttle).
 
 Slash e deleghe: eredità L1 (`/slice`, `/cycle`, `/graph`, `/steward`, `/learn`,
 `/sync`) + comandi locali del progetto (che vincolano sui globali omonimi).

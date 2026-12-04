@@ -60,7 +60,12 @@ function injectSearch(filePath) {
     return false;
   }
 
-  html = `${html.slice(0, headClose)}  ${HEAD_BLOCK}\n${html.slice(headClose)}`;
+  // Guardia basata sui tag, non sui marker: minify:static rimuove i commenti
+  // "Site search" (non sono in INJECT_COMMENT_PATTERNS), quindi su HTML gia`
+  // processato i marker possono mancare pur con i tag presenti.
+  if (!html.includes('/pagefind/pagefind-component-ui.js')) {
+    html = `${html.slice(0, headClose)}  ${HEAD_BLOCK}\n${html.slice(headClose)}`;
+  }
 
   const bodyClose = html.lastIndexOf('</body>');
   if (bodyClose === -1) {
@@ -68,7 +73,9 @@ function injectSearch(filePath) {
     return false;
   }
 
-  html = `${html.slice(0, bodyClose)}  ${MODAL_BLOCK}\n${html.slice(bodyClose)}`;
+  if (!html.includes('<pagefind-modal')) {
+    html = `${html.slice(0, bodyClose)}  ${MODAL_BLOCK}\n${html.slice(bodyClose)}`;
+  }
 
   if (html !== original) {
     writeFileSync(filePath, html, 'utf-8');
@@ -90,4 +97,8 @@ function main() {
   console.log(`✅ Ricerca Pagefind iniettata in ${count}/${files.length} pagine`);
 }
 
-main();
+module.exports = { injectSearch, removeSearchBlocks, ensurePagefindBody };
+
+if (require.main === module) {
+  main();
+}

@@ -178,7 +178,7 @@
 
 .mappa-personale .level-badge.medio {
   background-color: rgba(255, 211, 165, 0.3);
-  color: var(--color-accent-disorganized);
+  color: var(--color-accent-disorganized-text);
 }
 
 .mappa-personale .level-badge.alto {

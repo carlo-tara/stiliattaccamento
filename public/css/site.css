@@ -75,37 +75,38 @@ body {
   --color-bg-primary: var(--md-sys-color-background);
   --color-bg-secondary: var(--md-sys-color-surface-container-low);
   --color-bg-tertiary: var(--md-sys-color-surface-container);
-  
+
   /* Background Accents for Decorations */
   --color-bg-accent-1: rgba(75, 120, 100, 0.08); /* Subtle green */
   --color-bg-accent-2: rgba(150, 135, 115, 0.06); /* Subtle beige */
   --color-bg-accent-3: rgba(60, 90, 75, 0.05); /* Subtle secondary */
-  
+
   /* Surface Colors */
   --color-surface: var(--md-sys-color-surface);
   --color-surface-elevated: var(--md-sys-color-surface-container-high);
   --color-surface-soft: var(--md-sys-color-surface-container-low);
-  
+
   /* Text Colors - Maximum Contrast - Pure Black */
   --color-text-primary: rgb(0, 0, 0); /* Pure black - 21:1 contrast (maximum) */
   --color-text-secondary: rgb(0, 0, 0); /* Pure black - maximum contrast */
   --color-text-tertiary: rgb(10, 10, 10); /* Near black - 20:1 contrast */
-  
+
   /* Primary Accent */
   --color-accent-primary: var(--md-sys-color-primary);
   --color-on-accent-primary: var(--md-sys-color-on-primary);
-  
+
   /* Attachment Style Colors - Using base colors for consistent border visibility */
   --color-accent-secure: var(--md-sys-color-primary);
   --color-accent-anxious: var(--md-sys-color-error);
   --color-accent-avoidant: var(--md-sys-color-secondary);
   --color-accent-disorganized: var(--md-sys-color-tertiary);
-  
+  --color-accent-disorganized-text: #5f5342;
+
   /* Status Colors */
   --color-success: var(--md-sys-color-tertiary-container);
   --color-warning: var(--md-sys-color-error-container);
   --color-info: var(--md-sys-color-primary-container);
-  
+
   /* Borders */
   --color-border: var(--md-sys-color-outline-variant);
   --color-border-soft: var(--md-sys-color-outline-variant);
@@ -240,7 +241,7 @@ body {
   --font-family-base: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-family-heading: 'Playfair Display', Georgia, serif;
   --font-family-mono: "SF Mono", Monaco, "Cascadia Code", monospace;
-  
+
   /* Font Sizes */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -251,12 +252,12 @@ body {
   --font-size-3xl: 1.875rem;
   --font-size-4xl: 2.25rem;
   --font-size-5xl: 3rem;
-  
+
   /* Line Heights */
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
-  
+
   /* Spacing (4dp Grid) */
   --spacing-1: 0.25rem;
   --spacing-2: 0.5rem;
@@ -269,14 +270,14 @@ body {
   --spacing-12: 3rem;
   --spacing-16: 4rem;
   --spacing-20: 5rem;
-  
+
   /* Border Radius */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-full: 9999px;
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
@@ -706,12 +707,16 @@ pagefind-modal {
   padding: 0;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease;
+  /* visibility:hidden rende i link non focalizzabili a menu chiuso
+     (max-height+overflow da soli no → violazione axe aria-hidden-focus) */
+  visibility: hidden;
+  transition: max-height 0.3s ease, visibility 0.3s;
   background-color: rgba(0, 0, 0, 0.02);
 }
 
 .nav-item--has-submenu.open .nav-submenu {
   max-height: 1000px;
+  visibility: visible;
 }
 
 .nav-submenu li {
@@ -1527,7 +1532,7 @@ main .container > h1 + .wiki-image {
     padding-top: var(--spacing-2);
     padding-bottom: var(--spacing-2);
   }
-  
+
   .topbar .breadcrumb {
     font-size: var(--font-size-xs);
   }
@@ -1746,11 +1751,11 @@ footer,
   .banner-horizontal {
     padding: var(--spacing-6) var(--spacing-4);
   }
-  
+
   .banner-horizontal__title {
     font-size: var(--font-size-2xl);
   }
-  
+
   .banner-horizontal__text {
     font-size: var(--font-size-base);
   }
@@ -2276,7 +2281,7 @@ footer,
 
 .mappa-personale .level-badge.medio {
   background-color: rgba(255, 211, 165, 0.3);
-  color: var(--color-accent-disorganized);
+  color: var(--color-accent-disorganized-text);
 }
 
 .mappa-personale .level-badge.alto {
@@ -2403,4 +2408,30 @@ footer,
   .site-footer__legal a:hover {
     text-decoration: underline;
   }
+}
+
+/* Override contrasto SurveyJS (WCAG AA): i default del tema modern
+   (#19b394 e #909090 su bianco = 2.65/3.19) falliscono axe color-contrast.
+   Classi sv-/sd- presenti solo nelle pagine quiz (test.html).
+   Il tema default di survey-core 2.x usa la catena
+   var(--sjs-primary-backcolor, var(--primary,#19b394)): override del
+   colore alla radice copre titoli, progress button e accenti in un colpo. */
+.sd-root-modern,
+.sd-container-modern {
+  --sjs-primary-backcolor: #2f5d47;
+  --primary: #2f5d47;
+}
+
+.sv-title,
+.sv-page-title {
+  color: #2f5d47;
+}
+
+.sv-description,
+.sv-string-viewer--multiline {
+  color: var(--color-text-primary, #1a1a1a);
+}
+
+.sd-btn {
+  color: var(--color-accent-primary, #3c6e55);
 }

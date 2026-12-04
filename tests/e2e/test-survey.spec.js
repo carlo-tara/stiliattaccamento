@@ -9,8 +9,8 @@ test.describe('Test Survey', () => {
   });
 
   test('should load test page', async ({ page }) => {
-    await expect(page).toHaveTitle(/Test di Auto-Valutazione/);
-    await expect(page.locator('h1')).toContainText(/Test di Auto-Valutazione/);
+    await expect(page).toHaveTitle(/Test stile di attaccamento/i);
+    await expect(page.locator('h1')).toContainText(/Test stile di attaccamento/i);
   });
 
   test('should have survey container', async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe('Test Survey', () => {
 
   test('should render survey questions', async ({ page }) => {
     await page.waitForFunction(() => typeof Survey !== 'undefined' && typeof Survey.Model === 'function');
-    await expect(page.locator('#surveyContainer .sd-root-modern, #surveyContainer .sd-body')).toBeVisible({
+    await expect(page.locator('#surveyContainer .sd-root-modern').first()).toBeVisible({
       timeout: 10000,
     });
     await expect(page.locator('#surveyContainer')).not.toContainText(
@@ -41,20 +41,19 @@ test.describe('Test Survey', () => {
   });
 
   test('should have Schema.org Quiz markup', async ({ page }) => {
-    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(jsonLd).toBeTruthy();
-    expect(jsonLd).toContain('@type');
-    expect(jsonLd).toContain('Quiz');
+    const jsonLds = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLds.join('')).toContain('@type');
+    expect(jsonLds.join('')).toContain('Quiz');
   });
 
   test('should show results section after completion', async ({ page }) => {
     // Aspetta che il survey sia caricato
     await page.waitForTimeout(2000);
-    
+
     // Verifica che la sezione risultati esista (anche se nascosta)
     const resultsSection = page.locator('#results');
     await expect(resultsSection).toBeAttached();
-    
+
     // Verifica che inizialmente sia nascosta
     const display = await resultsSection.evaluate((el) => window.getComputedStyle(el).display);
     expect(display).toBe('none');
@@ -85,12 +84,12 @@ test.describe('Test Survey', () => {
     });
 
     await page.reload();
-    
+
     // Verifica che i risultati siano in localStorage
     const storedResults = await page.evaluate(() => {
       return localStorage.getItem('testResults');
     });
-    
+
     expect(storedResults).toBeTruthy();
     const parsed = JSON.parse(storedResults);
     expect(parsed).toHaveProperty('scores');
@@ -103,7 +102,7 @@ test.describe('Test Survey', () => {
     if (await instructions.count() > 0) {
       await expect(instructions).toBeVisible();
     }
-    
+
     // Verifica presenza di lista numerata
     const orderedList = page.locator('ol').first();
     if (await orderedList.count() > 0) {
@@ -111,4 +110,3 @@ test.describe('Test Survey', () => {
     }
   });
 });
-

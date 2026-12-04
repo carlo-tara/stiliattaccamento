@@ -36,6 +36,49 @@ feature di prodotto. Canone: `a-harness/references/harness-changelog-template.md
 - Freeze list non creata: profilo `creator`, solo via `/steward`.
 - Prossimo passo consigliato: `/steward` audit iniziale.
 
+## [1.2.0] - 2026-12-04 — e2e verde
+
+### Fixed
+- `test-e2e` VERDE: 108 passed (axe 5 pagine × 3 progetti + spec 31 × 3,
+  chromium/firefox/Mobile Chrome). Cause risolte:
+  1. `playwright.config.js`: `testMatch` non includeva `e2e/**/*.spec.js` →
+     4 spec non scoperte da sempre; portate a 30 passed + fix asserzioni
+     obsolete (regex titolo case-sensitive, strict mode multi-`ld+json` →
+     `allTextContents`+parse, click su nav off-canvas chiuso → catena
+     hamburger→submenu, overlay interceptato dal pannello → click laterale).
+  2. a11y reali (axe): `aria-hidden-focus` submenu → `visibility:hidden` in
+     `.nav-submenu` (+ `.open` → visible) in `public/css/main.css`;
+     `color-contrast` SurveyJS → override variabile `--sjs-primary-backcolor`
+     (#19b394 → #2f5d47) + token testo `--color-accent-disorganized-text`
+     (#5f5342) in themes/pages-mappa/mappa-personale.js.
+  3. ambiente: collisione porta → `E2E_PORT` nel config (default 8090),
+     gate usa 8234; webkit fuori default (`PW_ARGS`, deps assenti,
+     `sudo npx playwright install-deps webkit` per la matrice completa).
+
+## [1.1.0] - 2026-12-04 — /steward audit #1
+
+### Fixed
+- `scripts/inject-search.js` idempotente: guardia sui tag (`/pagefind/pagefind-
+  component-ui.js`, `<pagefind-modal>`) perché `minify:static` rimuove i marker
+  commento `Site search` (non sono in `INJECT_COMMENT_PATTERNS` in
+  `scripts/lib/minify-options.js`) → `removeSearchBlocks` non trovava nulla e ogni
+  run ri-apponeva il blocco. RED: 1/3 fail → GREEN: 3/3 (`tests/unit/inject-search.test.js`,
+  suite 126/126). Il pre-commit hook non assorbe più +2 tag/pagina.
+
+### Added
+- `docs/product/harness-freeze.md` (8 path: artefatti generati, `sw.js`,
+  `asset-version.js`, `package-lock.json`, legali, secret analytics).
+
+### Notes (scorecard audit #1)
+- gate: ready-for-review raggiungibile; test-e2e bloccato da ambiente (8090, browser)
+- hooks: pre-commit attivo (rigira perf + restage); con iniettore idempotente è una
+  garanzia, non una sorgente di deriva
+- freeze: creata; dev-secreops: nessun secret tracciato (analytics json ignored,
+  mai leggerlo in contesto), `npm audit` = 0 vuln
+- potatura: nessuno target morto (Makefile ↔ tabelle L2 allineati, check
+  `make help` vs tabella L2: OK); anti self-harness: nessun loop secondario
+- dedup storico tag pagefind (61 HTML, ~72 occ./pagina): NON eseguito, decisione owner
+
 ## [Unreleased] - follow-up commit
 
 ### Notes

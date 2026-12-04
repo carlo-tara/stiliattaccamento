@@ -109,7 +109,7 @@ function updateAverageDisplay(media) {
     averageInterpretation.style.color = 'var(--color-accent-anxious)';
   } else if (media <= 6) {
     averageInterpretation.textContent = 'Sei nel viaggio di consapevolezza';
-    averageInterpretation.style.color = 'var(--color-accent-disorganized)';
+    averageInterpretation.style.color = 'var(--color-accent-disorganized-text)';
   } else {
     averageInterpretation.textContent = 'Secure! Ora coltiva e insegna';
     averageInterpretation.style.color = 'var(--color-accent-secure)';

@@ -9,6 +9,11 @@ QUIET ?= 1
 STRICT ?= 0
 FORCE ?= 0
 THROTTLE_MIN ?= 60
+# E2E_PORT: evita collisioni con server esterni sulla 8090 di default del config
+# PW_ARGS: matrice default esclude i progetti webkit (dipendenze di sistema
+# assenti; full matrix: PW_ARGS='' make test-e2e dopo `sudo npx playwright install-deps webkit`)
+E2E_PORT ?= 8234
+PW_ARGS ?= --project=chromium --project=firefox "--project=Mobile Chrome"
 LOGDIR := logs
 STAMP := $(LOGDIR)/.test-e2e.stamp
 LOCK := $(LOGDIR)/.test-e2e.lock
@@ -38,7 +43,7 @@ test-e2e:
 	fi
 	@echo $$ > $(LOCK); \
 	trap 'rm -f $(LOCK)' EXIT; \
-	$(NPM) run test:e2e -- $(PW_EXTRA) && date +%s > $(STAMP)
+	E2E_PORT=$(E2E_PORT) $(NPM) run test:e2e -- $(PW_ARGS) $(PW_EXTRA) && date +%s > $(STAMP)
 
 # --- GUARD canonica: make espande le variabili prima della shell.
 # Tool assente = SKIP esplicito documentato in L2, mai riga vuota → SyntaxError. ---

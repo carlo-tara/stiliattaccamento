@@ -61,3 +61,7 @@
 | 2026-12-04T00:55:00Z | red | note | `npm run perf` NON idempotente: +2 tag pagefind/pagina a run (baseline già 72 occorrenze da storia). Hook su C3 ha rigenerato (+2 assorbiti) → C3 annullato, html ripristinato da C1, C3 rifatto --no-verify; +4 netto da me tenuto (inerte) | — |
 | 2026-12-04T00:56:00Z | green | commits | 467e96d fix(css)+bump · 4ba26f4 chore(harness) · a3b810c refactor(sede) · gateway 1.17.3 — index isolato, audit ok | — |
 | 2026-12-04T05:25:00Z | ready | flush | push ×5 commit (96ff15f→5295e3a) + gateway 6d08155; /sync ! RC0: L0 1.17.3, publish globali ok, 11 catene STALE (cascata bump + drift L2 preesistenti); fence rigenerato 5295e3a; gateway worktree sporco di sessione parallela (laya) non toccato | 0 |
+| 2026-12-04T05:40:00Z | slice | accepted | /steward audit #1: scorecard + fix inject-search idempotenza + freeze | — |
+| 2026-12-04T05:52:00Z | red | attempt | RED via run reale (tag duplicati); test scritto dopo (vedi green) | — |
+| 2026-12-04T05:56:00Z | green | attempt | guardia sui tag + exports/gate main; unit 3/3, suite 126/126; run reale senza deriva | 0 |
+| 2026-12-04T05:58:00Z | ready | gate | freeze + changelog + bump L2 1.1.0 | 0 |

@@ -2,6 +2,6 @@
 // Incrementare ad ogni deploy che modifica CSS o JS bundle.
 module.exports = {
   CSS_VERSION: '1.3.7',
-  JS_VERSION: '1.3.4',
+  JS_VERSION: '1.3.5',
   SW_CACHE_NAME: 'stili-attaccamento-v11',
 };

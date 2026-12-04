@@ -9,8 +9,8 @@ test.describe('Mappa Personale', () => {
   });
 
   test('should load mappa personale page', async ({ page }) => {
-    await expect(page).toHaveTitle(/Mappa Personale/);
-    await expect(page.locator('h1')).toContainText(/Mappa Personale/);
+    await expect(page).toHaveTitle(/Mappa personale/i);
+    await expect(page.locator('h1')).toContainText(/mappa personale/i);
   });
 
   test('should have all 5 dimension sliders', async ({ page }) => {
@@ -26,21 +26,21 @@ test.describe('Mappa Personale', () => {
   test('should update value displays when sliders change', async ({ page }) => {
     // Aspetta che la pagina sia completamente caricata
     await page.waitForTimeout(1000);
-    
+
     // Trova il primo slider e il suo display
     const slider = page.locator('#dim1');
     const valueDisplay = page.locator('#dim1-value');
-    
+
     // Leggi valore iniziale
     const initialValue = await slider.inputValue();
     expect(initialValue).toBeTruthy();
-    
+
     // Cambia il valore dello slider
     await slider.fill('7.5');
-    
+
     // Verifica che il display sia aggiornato (potrebbe richiedere un po' di tempo)
     await page.waitForTimeout(500);
-    
+
     // Il valore display dovrebbe essere aggiornato
     const displayText = await valueDisplay.textContent();
     expect(displayText).toBeTruthy();
@@ -71,7 +71,7 @@ test.describe('Mappa Personale', () => {
     // Verifica che Chart.js sia caricato
     const chartScript = page.locator('script[src*="chart"]');
     expect(await chartScript.count()).toBeGreaterThan(0);
-    
+
     // Verifica che Chart sia disponibile (potrebbe richiedere tempo per caricare)
     await page.waitForTimeout(2000);
     const chartLoaded = await page.evaluate(() => {
@@ -82,10 +82,13 @@ test.describe('Mappa Personale', () => {
   });
 
   test('should have Schema.org markup', async ({ page }) => {
-    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(jsonLd).toBeTruthy();
-    expect(jsonLd).toContain('@context');
-    expect(jsonLd).toContain('@type');
+    const jsonLds = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLds.length).toBeGreaterThan(0);
+    for (const raw of jsonLds) {
+      const parsed = JSON.parse(raw);
+      expect(parsed['@context']).toBeTruthy();
+      expect(parsed['@type']).toBeTruthy();
+    }
   });
 
   test('should pre-fill sliders from test results in localStorage', async ({ page }) => {
@@ -107,11 +110,11 @@ test.describe('Mappa Personale', () => {
 
     await page.reload();
     await page.waitForTimeout(1000);
-    
+
     // Verifica che almeno uno slider sia stato impostato (non tutti a 5)
     const dim1Value = await page.locator('#dim1').inputValue();
     const dim2Value = await page.locator('#dim2').inputValue();
-    
+
     // I valori dovrebbero essere calcolati dai risultati del test
     expect(dim1Value).toBeTruthy();
     expect(dim2Value).toBeTruthy();
@@ -119,7 +122,7 @@ test.describe('Mappa Personale', () => {
 
   test('should display average score', async ({ page }) => {
     await page.waitForTimeout(1000);
-    
+
     const averageScore = page.locator('#average-score');
     if (await averageScore.count() > 0) {
       await expect(averageScore).toBeVisible();
@@ -137,4 +140,3 @@ test.describe('Mappa Personale', () => {
     expect(await descriptions.count()).toBeGreaterThan(0);
   });
 });
-
