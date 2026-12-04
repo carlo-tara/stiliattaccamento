@@ -39,13 +39,13 @@ isProject: false
 
 ## Contesto e obiettivo
 
-L'architettura **percorso + wiki** è già implementata a livello strutturale (`[architecture.md](.cursor/skills/content-voice/architecture.md)`): hub dinamico, ingresso `da-dove-inizi`, nav ristrutturata, pilota profili **ansioso** (3/12). Manca la **rigenerazione sistematica** di copy, layout e coerenza UX su **tutto** il sito.
+L'architettura **percorso + wiki** è già implementata a livello strutturale (`[architecture.md](.agents/skills/content-voice/architecture.md)`): hub dinamico, ingresso `da-dove-inizi`, nav ristrutturata, pilota profili **ansioso** (3/12). Manca la **rigenerazione sistematica** di copy, layout e coerenza UX su **tutto** il sito.
 
 **Perimetro confermato**: tutte le ~59 pagine in `[public/](public/)` (inclusi legal, libri, cookie). **Immagini**: rigenerazione per cluster via `[scripts/prompts.json](scripts/prompts.json)` + `node scripts/generate-images.js --page=…`.
 
 ## Modello operativo: due skill in parallelo
 
-Ogni cluster passa da un ciclo unico con responsabilità distinte (confine definito in `[uiux-designer/SKILL.md](.cursor/skills/uiux-designer/SKILL.md)` e `[content-voice/SKILL.md](.cursor/skills/content-voice/SKILL.md)`):
+Ogni cluster passa da un ciclo unico con responsabilità distinte (confine definito in `[uiux-designer/SKILL.md](.agents/skills/uiux-designer/SKILL.md)` e `[content-voice/SKILL.md](.agents/skills/content-voice/SKILL.md)`):
 
 ```mermaid
 flowchart TB
@@ -72,8 +72,8 @@ flowchart TB
 
 **Output obbligatorio per cluster** (due report separati):
 
-- **Report UI/UX** — scala 🔴/🟡/🟢 da `[uiux-designer/checklist.md](.cursor/skills/uiux-designer/checklist.md)`
-- **Report content-voice** — scala 🔴/🟡/🟢 da `[content-voice/checklist.md](.cursor/skills/content-voice/checklist.md)`
+- **Report UI/UX** — scala 🔴/🟡/🟢 da `[uiux-designer/checklist.md](.agents/skills/uiux-designer/checklist.md)`
+- **Report content-voice** — scala 🔴/🟡/🟢 da `[content-voice/checklist.md](.agents/skills/content-voice/checklist.md)`
 
 **Regole trasversali** (non negoziabili):
 
@@ -95,7 +95,7 @@ Completare ciò che l'implementazione architetturale ha lasciato a metà:
 | Classi CSS per hero profilo (sostituiscono inline `style=`)                               | `[public/css/main.css](public/css/main.css)`                                                                                  | 9 profili ancora con gradienti inline                                      |
 | `journey-next-step` su tutti i profili + wiki chiave                                      | `[templates/journey-next-step.html](public/templates/journey-next-step.html)`, `[journey-init.js](public/js/journey-init.js)` | Solo ansioso ha il componente oggi                                         |
 | Evidenziare nav "Il tuo percorso" se `testResults`                                        | `[header.html](public/templates/header.html)`, nuovo snippet in `[nav-highlight.js](public/js/nav-highlight.js)`              | Feedback visivo post-test                                                  |
-| Aggiornare `[template-pagine.md](.cursor/skills/uiux-designer/template-pagine.md)` § Home | skill uiux                                                                                                                    | Allineare al layout journey-first già in `[index.html](public/index.html)` |
+| Aggiornare `[template-pagine.md](.agents/skills/uiux-designer/template-pagine.md)` § Home | skill uiux                                                                                                                    | Allineare al layout journey-first già in `[index.html](public/index.html)` |
 | Allineare docs legacy                                                                     | `[docs/architettura-sito-wiki.md](docs/architettura-sito-wiki.md)`, `[docs/mappa-personale.md](docs/mappa-personale.md)`      | Rimuovere "guarigione", riflettere IA attuale                              |
 
 
@@ -105,11 +105,11 @@ Completare ciò che l'implementazione architetturale ha lasciato a metà:
 
 ## Onde di rigenerazione (8 cluster + legal)
 
-Ordine per **impatto utente** (allineato a `[content-voice/SKILL.md](.cursor/skills/content-voice/SKILL.md)` e `[architecture.md](.cursor/skills/content-voice/architecture.md)`):
+Ordine per **impatto utente** (allineato a `[content-voice/SKILL.md](.agents/skills/content-voice/SKILL.md)` e `[architecture.md](.agents/skills/content-voice/architecture.md)`):
 
 ### Onda 1 — Percorso e prima impressione (7 pagine)
 
-**Personas**: Chiara, Luca | **Template**: `[template-pagine.md](.cursor/skills/uiux-designer/template-pagine.md)` Home, Test, Percorso
+**Personas**: Chiara, Luca | **Template**: `[template-pagine.md](.agents/skills/uiux-designer/template-pagine.md)` Home, Test, Percorso
 
 
 | Pagina                                                    | Focus UX                                          | Focus copy                                            |
@@ -228,7 +228,7 @@ Indice `[approfondimenti.html](public/approfondimenti.html)` + 12 temi (lutto, t
 1. Leggere skill + checklist di entrambe le discipline
 2. Audit UX del cluster → report 🔴/🟡/🟢
 3. Audit/riscrittura copy → report 🔴/🟡/🟢
-4. Implementare HTML semantico con componenti da `[componenti.md](.cursor/skills/uiux-designer/componenti.md)`
+4. Implementare HTML semantico con componenti da `[componenti.md](.agents/skills/uiux-designer/componenti.md)`
 5. Aggiornare `prompts.json` se servono nuove posizioni immagine → `generate-images.js --page=…`
 6. Schema.org + meta description (max ~155 char)
 7. `node scripts/inject-seo.js` sul cluster

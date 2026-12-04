@@ -33,7 +33,7 @@ npm run test:all     # Unit, E2E, validation suite
 
 ```bash
 npm run deploy
-# or Cursor command /deploy
+# or `/deploy` command
 # npm run deploy -- --no-push   # build + commit without push
 ```
 
@@ -43,7 +43,7 @@ Commit generated/updated files in `public/` (e.g. `sitemap.xml`, `site.min.css`,
 
 - Run `npm run seo` and `npm run validate-seo`
 - If adding `FAQPage` JSON-LD, include a visible FAQ section (`dl.faq-list`) with matching copy (GEO)
-- See `.cursor/skills/seozoom-stiliattaccamento/SKILL.md` for hub list and quick-win workflow
+- See `.agents/skills/seozoom-stiliattaccamento/SKILL.md` for hub list and quick-win workflow
 
 **When editing page copy** (HTML in `public/`):
 
@@ -64,7 +64,7 @@ npm run perf
 git add public/pagefind/
 ```
 
-See `.cursor/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md` for SEO/GEO search playbook.
+See `.agents/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md` for SEO/GEO search playbook.
 
 **When editing homepage hero images**:
 
@@ -335,5 +335,5 @@ jobs:
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — System design
 - [API.md](./API.md) — External integrations
 - [../../scripts/README.md](../../scripts/README.md) — Build scripts
-- [../../.cursor/skills/seozoom-stiliattaccamento/SKILL.md](../../.cursor/skills/seozoom-stiliattaccamento/SKILL.md) — SEO/GEO workflow
+- [../../.agents/skills/seozoom-stiliattaccamento/SKILL.md](../../.agents/skills/seozoom-stiliattaccamento/SKILL.md) — SEO/GEO workflow
 - [Cloudflare Pages Documentation](https://developers.cloudflare.com/pages/)

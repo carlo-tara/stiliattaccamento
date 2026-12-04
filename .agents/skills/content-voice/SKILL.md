@@ -1,8 +1,8 @@
 ---
 name: content-voice
 extends: a-copywriter
-version: 1.0.5
-extends-version: 1.0.2
+version: 1.0.7
+extends-version: 1.5.2
 description: >-
   Riscrive e supervisiona i contenuti HTML/MD del sito Stili di Attaccamento
   secondo tono, stile e accuratezza concettuale. Usa quando l'utente chiede di
@@ -25,15 +25,15 @@ All'avvio: carica catena `extends:` + [tone of voice](../../../docs/design/tone-
 | Dominio | `stiliattaccamento.com` |
 | Tone of voice | `docs/design/tone-of-voice.md` (canonica) |
 | Working directory | `/var/www/stiliattaccamento` |
-| Brand | `.cursor/brands/stiliattaccamento.md` |
+| Brand | `.agents/brands/stiliattaccamento.md` |
 
 ### Agenti AgentFactory
 
 | Livello | Agente | Note |
 |---------|--------|------|
-| L0/L1 | `a-agentzero`, `a-copywriter`, … | Sorgente `/var/www/AgentFactory`; deploy: `bash /var/www/AgentFactory/deploy-all.sh` (symlink in `~/.cursor/skills/`) |
+| L0/L1 | `a-agentzero`, `a-copywriter`, … | Sorgente `/var/www/AgentFactory`; deploy: `bash /var/www/AgentFactory/deploy-all.sh` (symlink in `~/.agents/skills/`) |
 | L2 copy | **content-voice** (questo file) | `extends: a-copywriter` |
-| Verifica catena | `agent-version.sh chain .cursor/skills/content-voice/SKILL.md` | Script in `/var/www/AgentFactory/a-agentzero/scripts/` |
+| Verifica catena | `agent-version.sh chain .agents/skills/content-voice/SKILL.md` | Script in `/var/www/AgentFactory/a-agentzero/scripts/` |
 
 ## Path locali
 
@@ -59,7 +59,7 @@ All'avvio: carica catena `extends:` + [tone of voice](../../../docs/design/tone-
 |----------------|--------|
 | `uiux-designer` | Layout, componenti, token CSS — non copy |
 | `a-illustrator` | Immagini nuove pagina (≥2 via Qwen) |
-| `a-seozoom` / `seozoom-stiliattaccamento` | Keyword, title/meta da dati reali, PageSpeed; skill L2 in `.cursor/skills/seozoom-stiliattaccamento/` |
+| `a-seozoom` / `seozoom-stiliattaccamento` | Keyword, title/meta da dati reali, PageSpeed; skill L2 in `.agents/skills/seozoom-stiliattaccamento/` |
 
 ---
 
@@ -221,9 +221,7 @@ Su profili **Alto**, oscillante, trauma, pagine crisi:
 
 ## Anti-pattern IA (humanizer)
 
-Applica audit e rewrite da **a-copywriter** (`anti-ai-it.md`, `humanizer-loop.md`). Aggiungi i pattern specifici del sito in [reference.md](reference.md#anti-pattern-ia-italiano) e il validator `npm run test:validation`.
-
-**Draft → revisione → consegna**: dopo la bozza, passa la checklist in [checklist.md](checklist.md) prima del report finale.
+Canone L1 `a-copywriter` → `humanizer` (non ridocumentare). Delta sito: [reference.md](reference.md#anti-pattern-ia-italiano) + `npm run test:validation`. Pre-consegna: [checklist.md](checklist.md).
 
 ## Formattazione
 

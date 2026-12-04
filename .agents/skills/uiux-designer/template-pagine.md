@@ -44,7 +44,7 @@ Regole trasversali:
 
 - `data-theme="light"` fisso (no toggle)
 - Schema.org coerente con il tipo (vedi sotto)
-- ≥2 immagini `.wiki-image` per ogni pagina di contenuto (regola `.cursorrules`)
+- ≥2 immagini `.wiki-image` per ogni pagina di contenuto (regola `AGENTS.md`)
 - Una sola CTA primaria per pagina (di norma verso il Test)
 - Sfondo pagina = Cloud Dancer via token (mai `#fff`)
 

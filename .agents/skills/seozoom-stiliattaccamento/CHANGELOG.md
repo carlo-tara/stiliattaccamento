@@ -5,6 +5,11 @@ Tutte le modifiche rilevanti a **seozoom-stiliattaccamento** sono documentate in
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/IT/1.1.0/) e [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Unreleased]
+## [1.1.2] - 2026-09-15
+
+### Changed
+- Sync padre: extends-version a-seozoom 1.1.3 → 1.8.6; path L1 migrati competencies (3 file) [sync:breaking]
+
 
 ### Added
 ### Changed

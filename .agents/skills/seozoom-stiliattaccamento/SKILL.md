@@ -1,8 +1,8 @@
 ---
 name: seozoom-stiliattaccamento
 extends: a-seozoom
-version: 1.1.1
-extends-version: 1.1.3
+version: 1.1.2
+extends-version: 1.8.6
 description: >-
   SEO/GEO per Stili di Attaccamento — eredita a-seozoom; path export, hub money,
   quick win quando non in SERP, Pagefind ricerca on-site, limiti import SeoZoom
@@ -65,7 +65,7 @@ Dopo modifiche title/meta/HTML: `npm run seo` (inject-seo + sitemap) poi `npm ru
 |----------|--------|-----------|
 | **Import** | Refresh baseline | `seo_import_all.py --project-root /var/www/stiliattaccamento` (login può richiedere timeout >90s) |
 | **Ottimizzazione** | Riscrittura on-page | Title/meta/FAQ hub; `npm run seo` |
-| **Analisi** | Priorità keyword / ZO | CSV in `seo/YYMMDD/seozoom/`; ZO/KO da UI SeoZoom + `/var/www/AgentFactory/a-seozoom/references/metriche-seozoom.md` |
+| **Analisi** | Priorità keyword / ZO | CSV in `seo/YYMMDD/seozoom/`; ZO/KO da UI SeoZoom + `/var/www/AgentFactory/a-seozoom/competencies/metriche-analisi/references/metriche-seozoom.md` |
 | **PageSpeed** | CWV | Workflow L1 a-seozoom |
 | **Ricerca on-site** | Pagefind / indice search | Playbook [pagefind-seo-geo.md](pagefind-seo-geo.md) + L1 `ricerca-on-site-seo-geo.md` |
 
@@ -124,7 +124,7 @@ npm run deploy
 
 ## Ricerca interna (Pagefind)
 
-Canone L1: `a-seozoom/references/ricerca-on-site-seo-geo.md`. **Playbook L2:** [pagefind-seo-geo.md](pagefind-seo-geo.md).
+Canone L1: `a-seozoom/competencies/geo-citabilita/references/ricerca-on-site-seo-geo.md`. **Playbook L2:** [pagefind-seo-geo.md](pagefind-seo-geo.md).
 
 | Cosa | Dettaglio |
 |------|-----------|
@@ -142,8 +142,8 @@ Dopo ogni batch HTML o template header: `npm run perf` (o `npm run deploy`).
 
 | Skill | Path | Quando |
 |-------|------|--------|
-| content-voice | `.cursor/skills/content-voice/` | Title/meta/FAQ copy |
-| uiux-designer | `.cursor/skills/uiux-designer/` | Layout, componente search UI |
+| content-voice | `.agents/skills/content-voice/` | Title/meta/FAQ copy |
+| uiux-designer | `.agents/skills/uiux-designer/` | Layout, componente search UI |
 
 ---
 
@@ -153,4 +153,4 @@ Dopo ogni batch HTML o template header: `npm run perf` (o `npm run deploy`).
 |-------|--------|
 | `version` | 1.1.0 |
 | `extends-version` | 1.0.8 (`a-seozoom`) |
-| CHANGELOG | `.cursor/skills/seozoom-stiliattaccamento/CHANGELOG.md` |
+| CHANGELOG | `.agents/skills/seozoom-stiliattaccamento/CHANGELOG.md` |

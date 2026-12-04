@@ -282,7 +282,7 @@ una webapp PWA statica mobile-first.
   - Dopo title/meta/URL: npm run seo
 
 7.2.2 Workflow SEO/GEO
-  - Skill progetto: .cursor/skills/seozoom-stiliattaccamento/SKILL.md
+  - Skill progetto: .agents/skills/seozoom-stiliattaccamento/SKILL.md
   - Export SeoZoom locali: seo/YYMMDD/ (gitignored); sitemap-enriched.json in root per export per-URL
 
 7.3 Contenuti AI-Friendly
@@ -293,8 +293,8 @@ una webapp PWA statica mobile-first.
 
 7.4 Tone of Voice e Copy
   - Guida canonica: docs/design/tone-of-voice.md
-  - Brand brief: .cursor/brands/stiliattaccamento.md
-  - Skill operativa: .cursor/skills/content-voice/SKILL.md
+  - Brand brief: .agents/brands/stiliattaccamento.md
+  - Skill operativa: .agents/skills/content-voice/SKILL.md
   - Registro: tu prevalente; consapevolezza, non guarigione
   - Terminologia: Oscillante nel testo visibile (URL file disorganizzato-* ok per retrocompatibilita')
   - Punteggiatura: zero em dash / en dash nel copy (usa punto, virgola, due punti, parentesi)

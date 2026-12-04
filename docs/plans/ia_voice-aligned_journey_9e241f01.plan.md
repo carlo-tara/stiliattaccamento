@@ -38,7 +38,7 @@ isProject: false
 
 L'architettura **implementata** (nav in [`public/templates/header.html`](public/templates/header.html), mappa in [`docs/documentation/SITE_MAP.md`](../../docs/documentation/SITE_MAP.md)) è **tassonomica**: organizza per tipo di contenuto (Fondamenti, 4 Stili, Archetipi, 12 Profili, Approfondimenti…).
 
-La skill [`content-voice`](.cursor/skills/content-voice/SKILL.md) e le job stories di Chiara ([`jtbd/job-stories.md`](jtbd/job-stories.md)) descrivono invece un **percorso emotivo**: capire → riconoscersi → fare qualcosa di concreto → sentirsi meno solo.
+La skill [`content-voice`](.agents/skills/content-voice/SKILL.md) e le job stories di Chiara ([`jtbd/job-stories.md`](jtbd/job-stories.md)) descrivono invece un **percorso emotivo**: capire → riconoscersi → fare qualcosa di concreto → sentirsi meno solo.
 
 ```mermaid
 flowchart LR
@@ -199,8 +199,8 @@ Partial HTML [`public/templates/journey-next-step.html`](public/templates/journe
 
 ### 9. Aggiornamento documentazione e skill
 
-- Nuovo file skill: [`.cursor/skills/content-voice/architecture.md`](.cursor/skills/content-voice/architecture.md) — IA target, regole nav, template profilo, journey config
-- Aggiornare [`SKILL.md`](.cursor/skills/content-voice/SKILL.md) con riferimento a `architecture.md`
+- Nuovo file skill: [`.agents/skills/content-voice/architecture.md`](.agents/skills/content-voice/architecture.md) — IA target, regole nav, template profilo, journey config
+- Aggiornare [`SKILL.md`](.agents/skills/content-voice/SKILL.md) con riferimento a `architecture.md`
 - Allineare [`docs/documentation/SITE_MAP.md`](../../docs/documentation/SITE_MAP.md) e deprecare sezione "Guarigione" in [`docs/architettura-sito-wiki.md`](../../docs/architettura-sito-wiki.md) → "Percorso di consapevolezza"
 - Rivedere [`docs/mappa-personale.md`](docs/mappa-personale.md): sostituire "timeline guarigione" con "segnali di consapevolezza"
 
@@ -272,4 +272,4 @@ Per ogni `{ stile, livello }`:
 | `public/index.html` | Riordino sezioni |
 | `public/profili/*.html` | Riordino sezioni (per cluster) |
 | `public/esercizi.html` | Teoria avanzata in fondo |
-| `.cursor/skills/content-voice/architecture.md` | Nuovo master IA |
+| `.agents/skills/content-voice/architecture.md` | Nuovo master IA |

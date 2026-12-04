@@ -82,7 +82,7 @@ stiliattaccamento/
 ├── tests/             # Unit, E2E, validazione, accessibilità
 ├── .env.example       # Template per variabili d'ambiente
 ├── CONTRIBUTING.md    # Questo file
-├── .cursorrules       # Regole per AI assistant
+├── AGENTS.md       # Regole per AI assistant
 ├── STANDARDS.md       # Standard di codice
 ├── SECURITY.md        # Policy di sicurezza
 └── docs/documentation/ARCHITECTURE.md  # Documentazione architetturale
@@ -229,7 +229,7 @@ Commitare i file generati in `public/` (`site.min.css`, `site.min.js`, HTML mini
 **Git hooks** (installati automaticamente con `npm install` via `prepare`):
 
 - **pre-commit**: se modifichi `public/`, `scripts/` o `package.json`, esegue `npm run perf` e restage gli artefatti in `public/`.
-- **Deploy**: usa `npm run deploy` o il comando Cursor `/deploy` (build, commit artefatti, push). Il pre-push non esegue più `npm run perf`.
+- **Deploy**: usa `npm run deploy` o il comando `/deploy` (build, commit artefatti, push). Il pre-push non esegue più `npm run perf`.
 
 La pipeline deve essere **idempotente**: una seconda esecuzione di `npm run perf` non deve produrre diff. In particolare `inject-shell.js` deve funzionare su HTML già minificato (marker `Site shell:` preservati da `minify-options.js`).
 
@@ -350,7 +350,7 @@ Prima di ogni commit, testa:
 
 **Sorgente canonica:** [`docs/design/tone-of-voice.md`](docs/design/tone-of-voice.md) (guida operativa completa).
 
-**Workflow agenti:** skill `.cursor/skills/content-voice/` (eredita `a-copywriter`); brand brief in `.cursor/brands/stiliattaccamento.md`.
+**Workflow agenti:** skill `.agents/skills/content-voice/` (eredita `a-copywriter`); brand brief in `.agents/brands/stiliattaccamento.md`.
 
 **OBBLIGATORIO**: Tutti i contenuti devono sembrare scritti da una persona reale, non da un'intelligenza artificiale.
 
@@ -410,7 +410,7 @@ Tutti i contenuti devono includere markup Schema.org appropriato:
 
 Canonical e URL assoluti: solo `https://stiliattaccamento.com` (fonte: `scripts/seo-config.js`). Dopo title/meta: `npm run seo`.
 
-Workflow SEO/GEO dettagliato: `.cursor/skills/seozoom-stiliattaccamento/SKILL.md`.
+Workflow SEO/GEO dettagliato: `.agents/skills/seozoom-stiliattaccamento/SKILL.md`.
 
 ## Workflow Git
 
@@ -421,7 +421,7 @@ Workflow SEO/GEO dettagliato: `.cursor/skills/seozoom-stiliattaccamento/SKILL.md
 
 ### File ignorati da `.gitignore`
 
-`.gitignore` esclude `docs/`, `.cursor/`, `jtbd/`, `seo/`, `.seozoom/`. I file **già tracciati** si aggiornano con `git add -u`. I file **nuovi** sotto path ignorati (es. `docs/design/tone-of-voice.md`, `.cursor/brands/*.md`) richiedono `git add -f <path>`.
+`.gitignore` esclude `docs/`, `.agents/`, `jtbd/`, `seo/`, `.seozoom/`. I file **già tracciati** si aggiornano con `git add -u`. I file **nuovi** sotto path ignorati (es. `docs/design/tone-of-voice.md`, `.agents/brands/*.md`) richiedono `git add -f <path>`.
 
 - `seo/` e `.seozoom/`: mai in commit (export e sessione Playwright)
 - `sitemap-enriched.json` (root): **ok** in commit se serve all'export SeoZoom per-URL; altrimenti non mescolare con PR solo copy
@@ -499,7 +499,7 @@ node scripts/generate-images.js --page=nuova-pagina.html
 node scripts/generate-images.js --page=profili/ansioso-alto.html --position=tarocchi --force
 ```
 
-Per le **carte tarocchi** dei 12 profili, vedi `.cursor/skills/illustrator-stiliattaccamento/SKILL.md` e `.cursor/illustration-styles/stiliattaccamento-tarocchi.md`: illustrazioni full-bleed, senza testo né cornici nell'immagine.
+Per le **carte tarocchi** dei 12 profili, vedi `.agents/skills/illustrator-stiliattaccamento/SKILL.md` e `.agents/illustration-styles/stiliattaccamento-tarocchi.md`: illustrazioni full-bleed, senza testo né cornici nell'immagine.
 
 Le immagini verranno salvate in `public/images/` con il formato:
 ```

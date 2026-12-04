@@ -84,7 +84,7 @@ Questo documento descrive le policy di sicurezza per il progetto "Stili di Attac
 3.6 Crawler e indici non pubblici
   - `public/robots.txt`: `Disallow: /pagefind/` — l'indice ricerca client-side non va indicizzato da motori esterni
   - `Disallow: /templates/` — frammenti HTML non serviti come pagine complete
-  - Playbook SEO ricerca: `.cursor/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md`
+  - Playbook SEO ricerca: `.agents/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md`
 
 ================================================================================
 4. SICUREZZA PWA

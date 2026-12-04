@@ -3,7 +3,7 @@ name: Agente UIUX Cloud Dancer
 overview: Creare una skill/agente "uiux-designer" su misura per il sito Stili di Attaccamento (ispirata a quella di liberating.it) e adottare la palette Cloud Dancer (off-white caldo ~#F0EEE9) come base visuale reale, aggiornando i token CSS attivi.
 todos:
   - id: skill-master
-    content: "Creare .cursor/skills/uiux-designer/SKILL.md (master: principi UX, personas, tipi pagina, workflow, integrazione content-voice, checklist)"
+    content: "Creare .agents/skills/uiux-designer/SKILL.md (master: principi UX, personas, tipi pagina, workflow, integrazione content-voice, checklist)"
     status: completed
   - id: skill-ds
     content: Creare design-system.md con palette Cloud Dancer + token Material 3 reali, tipografia Lato/Playfair, spacing, elevation, breakpoint
@@ -21,7 +21,7 @@ todos:
     content: Creare checklist.md (UI/UX, WCAG AA, performance, immagini obbligatorie)
     status: completed
   - id: rule
-    content: Creare .cursor/rules/uiux-designer.mdc come puntatore alla skill (pattern content-voice.mdc)
+    content: Creare AGENTS.md (specchio rimosso)/uiux-designer.mdc come puntatore alla skill (pattern content-voice.mdc)
     status: completed
   - id: css-themes
     content: Refactor token Cloud Dancer in public/css/themes.css (background/surface/container scale)
@@ -37,7 +37,7 @@ isProject: false
 
 ## Agente UI/UX + base visuale Cloud Dancer
 
-Due deliverable: (A) la skill/agente UI-UX documentale; (B) il refactor dei token CSS attivi per portare il sito su base Cloud Dancer. La skill rispecchia la struttura di [/var/www/liberating.it/.cursor/skills/uiux-designer/SKILL.md](/var/www/liberating.it/.cursor/skills/uiux-designer/SKILL.md) ma è ancorata alla realtà di questo progetto (token Material 3 in `themes.css`, componenti `wiki-*`/`card`/`style-section`, font Lato+Playfair, tema light-only, 6 personas).
+Due deliverable: (A) la skill/agente UI-UX documentale; (B) il refactor dei token CSS attivi per portare il sito su base Cloud Dancer. La skill rispecchia la struttura di [/var/www/liberating.it/.agents/skills/uiux-designer/SKILL.md](/var/www/liberating.it/.agents/skills/uiux-designer/SKILL.md) ma è ancorata alla realtà di questo progetto (token Material 3 in `themes.css`, componenti `wiki-*`/`card`/`style-section`, font Lato+Playfair, tema light-only, 6 personas).
 
 ### Principio chiave di coerenza
 La skill `content-voice` esiste già e governa i testi. La nuova skill `uiux-designer` governa SOLO struttura, layout, componenti, colore, accessibilità — e rimanda a `content-voice` per microcopy/CTA. Regola di conflitto: accessibilità e leggibilità > decorazione; `content-voice` > copy UI.
@@ -54,16 +54,16 @@ Scala proposta (warm off-white, WCAG AA con testo near-black):
 
 ## B. Struttura della skill
 
-Cartella `.cursor/skills/uiux-designer/` con progressive disclosure (come la skill di riferimento e come `content-voice`):
+Cartella `.agents/skills/uiux-designer/` con progressive disclosure (come la skill di riferimento e come `content-voice`):
 
 - `SKILL.md` (master): quando usarla, principi UX prioritari, mappa personas→UX, tabella tipi pagina, workflow, integrazione con `content-voice`, "cosa NON fare", checklist finale.
 - `design-system.md`: token Material 3 reali + **palette Cloud Dancer**, tipografia (Lato 400/700 body, Playfair Display heading), type scale, spacing 4dp, radius, elevation morbida, motion, breakpoint (600/960/1280), accenti 4 stili.
 - `componenti.md`: spec dei componenti reali del progetto (`hero`, `card`/`card--accent`/`card--elevated`, `style-section--{secure,anxious,avoidant,disorganized}`, `wiki-image`, `banner-*`, `btn`/`btn-primary`, header `nav-*`, `topbar`/`breadcrumb`, `site-footer`, `grid-2/3`) con stati focus/hover e note ARIA.
 - `template-pagine.md`: layout per tipo pagina (homepage/landing, test, profilo stile, storie reali, esercizi, approfondimenti, libri, legale) allineato ai cluster di `content-voice`.
 - `personas-ux.md`: journey e priorità UX per le 6 personas (Chiara prioritaria, poi Luca/Marco/Sofia/Elena/Andrea), con implicazioni concrete (mobile-first, una CTA primaria, scannability, empatia visiva).
-- `checklist.md`: revisione UI/UX + accessibilità WCAG 2.1 AA (contrasto, focus, keyboard, reduced-motion) + performance (WebP, lazy, preload) + obbligo 2 immagini per nuova pagina (regola `.cursorrules`).
+- `checklist.md`: revisione UI/UX + accessibilità WCAG 2.1 AA (contrasto, focus, keyboard, reduced-motion) + performance (WebP, lazy, preload) + obbligo 2 immagini per nuova pagina (regola `AGENTS.md`).
 
-Più il puntatore rule `.cursor/rules/uiux-designer.mdc` (stesso pattern di [.cursor/rules/content-voice.mdc](/var/www/stiliattaccamento/.cursor/rules/content-voice.mdc)).
+Più il puntatore rule `AGENTS.md (specchio rimosso)/uiux-designer.mdc` (stesso pattern di [AGENTS.md (specchio rimosso)/content-voice.mdc](/var/www/stiliattaccamento/AGENTS.md (specchio rimosso)/content-voice.mdc)).
 
 ## C. Refactor CSS (adozione Cloud Dancer)
 

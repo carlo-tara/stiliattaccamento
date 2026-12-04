@@ -8,7 +8,7 @@ tone_skill: content-voice
 
 # Brand brief — Stili di Attaccamento
 
-**Tono di voce:** guida canonica in [`docs/design/tone-of-voice.md`](../../docs/design/tone-of-voice.md). Per riscrittura operativa: `.cursor/skills/content-voice/SKILL.md` (skill L2 che eredita `a-copywriter`). Questo file è il brand brief sintetico.
+**Tono di voce:** guida canonica in [`docs/design/tone-of-voice.md`](../../docs/design/tone-of-voice.md). Per riscrittura operativa: `.agents/skills/content-voice/SKILL.md` (skill L2 che eredita `a-copywriter`). Questo file è il brand brief sintetico.
 
 ---
 
@@ -91,7 +91,7 @@ Compassionevole, vicino, chiaro, non giudicante, pratico.
 | Keyword cluster principali | stili di attaccamento, test attaccamento, ansioso, evitante, oscillante, secure |
 | Link interni tipici | test, stili-base, profili, esercizi, fondamenti |
 | Limiti | title ≤60, meta ≤155; Schema.org su ogni pagina wiki |
-| Skill SEO/GEO | `.cursor/skills/seozoom-stiliattaccamento/SKILL.md` |
+| Skill SEO/GEO | `.agents/skills/seozoom-stiliattaccamento/SKILL.md` |
 | SITE_URL | `scripts/seo-config.js` (= `.com`) |
 
 ---

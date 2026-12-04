@@ -14,7 +14,7 @@ These files **must** remain in the repository root:
 | `CONTRIBUTING.md` | Contributor guidelines, PR process, image workflow |
 | `STANDARDS.md` | Code standards (HTML, CSS, JS, PWA, SEO) |
 | `SECURITY.md` | Security policy and vulnerability reporting |
-| `.cursorrules` | AI assistant development rules |
+| `AGENTS.md` | AI assistant development rules |
 | `CHANGELOG.md` | Version history (maintained by release workflow) |
 | `package.json` | npm scripts, dev dependencies, project version |
 | `.env.example` | Template for secrets (never commit `.env`) |
@@ -40,9 +40,9 @@ These files **must** remain in the repository root:
 
 | Location | Contents |
 |----------|----------|
-| `.cursor/brands/` | Brand brief used by local content skills |
-| `.cursor/skills/` | Project L2 skills (content-voice, seozoom-stiliattaccamento incl. `pagefind-seo-geo.md`, uiux-designer, illustrator-stiliattaccamento) |
-| `.cursor/illustration-styles/` | Style files for `a-illustrator` (e.g. tarocchi full-bleed) |
+| `.agents/brands/` | Brand brief used by local content skills |
+| `.agents/skills/` | Project L2 skills (content-voice, seozoom-stiliattaccamento incl. `pagefind-seo-geo.md`, uiux-designer, illustrator-stiliattaccamento) |
+| `.agents/illustration-styles/` | Style files for `a-illustrator` (e.g. tarocchi full-bleed) |
 | `docs/` | Content specifications, reviews, SEO data, snapshots |
 | `docs/archive/legacy-root/` | Superseded root `.txt` docs and old bootstrap notes |
 | `docs/design/` | Visual and voice documentation (`visual-design-specs.md`, `tone-of-voice.md`) |
@@ -54,9 +54,9 @@ These files **must** remain in the repository root:
 | `scripts/ENV_SETUP.md` | Qwen API environment setup |
 | `scripts/archive/maintenance/` | One-off maintenance scripts kept for reference |
 
-**Rule:** All `.md` files except the standard root files above must live under `docs/` or its subdirectories (or `jtbd/`, `.cursor/`, `scripts/` where appropriate). `public/` should contain only files meant to be published.
+**Rule:** All `.md` files except the standard root files above must live under `docs/` or its subdirectories (or `jtbd/`, `.agents/`, `scripts/` where appropriate). `public/` should contain only files meant to be published.
 
-**Gitignore note:** `docs/`, `.cursor/`, `jtbd/`, `seo/`, and `.seozoom/` are listed in `.gitignore`. Tracked files under those paths still version normally (`git add -u`). **New** files need `git add -f <path>` to be included in a commit.
+**Gitignore note:** `docs/`, `.agents/`, `jtbd/`, `seo/`, and `.seozoom/` are listed in `.gitignore`. Tracked files under those paths still version normally (`git add -u`). **New** files need `git add -f <path>` to be included in a commit.
 
 ---
 
@@ -123,4 +123,4 @@ These files are generated locally and must be committed before deploy:
 - [CONTRIBUTING.md](../../CONTRIBUTING.md)
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [DEPLOYMENT.md](./DEPLOYMENT.md)
-- [.cursor/skills/seozoom-stiliattaccamento/SKILL.md](../../.cursor/skills/seozoom-stiliattaccamento/SKILL.md) — SEO/GEO workflow
+- [.agents/skills/seozoom-stiliattaccamento/SKILL.md](../../.agents/skills/seozoom-stiliattaccamento/SKILL.md) — SEO/GEO workflow

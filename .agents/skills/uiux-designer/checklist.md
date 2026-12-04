@@ -87,7 +87,7 @@ Passa questa checklist prima di consegnare una pagina o un intervento di design.
 - [ ] Prima del push: working tree pulito rispetto al `package.json` committato (stash WIP parallelo su script `perf`)
 - [ ] `inject-shell` ok su HTML minificato (59/59); marker `Site shell:` / `Site analytics` preservati da minify
 
-## 8. Immagini obbligatorie (regola `.cursorrules`)
+## 8. Immagini obbligatorie (regola `AGENTS.md`)
 
 - [ ] ≥2 immagini `.wiki-image` per ogni nuova pagina di contenuto
 - [ ] Prompt aggiunti in `scripts/prompts.json` e generati via Qwen

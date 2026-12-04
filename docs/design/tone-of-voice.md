@@ -379,11 +379,11 @@ Usa questa lista prima di pubblicare o consegnare copy per il sito.
 
 | Documento | Ruolo | Quando consultarlo |
 |-----------|-------|-------------------|
-| [`.cursor/brands/stiliattaccamento.md`](../../.cursor/brands/stiliattaccamento.md) | Brand brief sintetico | Identità, promessa, esempi rapidi |
-| [`.cursor/skills/content-voice/SKILL.md`](../../.cursor/skills/content-voice/SKILL.md) | Skill operativa L2 per agenti | Riscrittura, supervisione cluster, workflow |
-| [`content-voice/reference.md`](../../.cursor/skills/content-voice/reference.md) | Regole dettagliate, anti-pattern, formattazione | Durante revisione pagina per pagina |
-| [`content-voice/examples.md`](../../.cursor/skills/content-voice/examples.md) | Prima/dopo | Calibrazione e training |
-| [`content-voice/checklist.md`](../../.cursor/skills/content-voice/checklist.md) | Supervisione completa con scala gravità | Review cluster tematici |
+| [`.agents/brands/stiliattaccamento.md`](../../.agents/brands/stiliattaccamento.md) | Brand brief sintetico | Identità, promessa, esempi rapidi |
+| [`.agents/skills/content-voice/SKILL.md`](../../.agents/skills/content-voice/SKILL.md) | Skill operativa L2 per agenti | Riscrittura, supervisione cluster, workflow |
+| [`content-voice/reference.md`](../../.agents/skills/content-voice/reference.md) | Regole dettagliate, anti-pattern, formattazione | Durante revisione pagina per pagina |
+| [`content-voice/examples.md`](../../.agents/skills/content-voice/examples.md) | Prima/dopo | Calibrazione e training |
+| [`content-voice/checklist.md`](../../.agents/skills/content-voice/checklist.md) | Supervisione completa con scala gravità | Review cluster tematici |
 | [`jtbd/personas.md`](../../jtbd/personas.md) | 6 personas con bisogni e pain points | Modulazione tono, priorità contenuti |
 | [`tests/validation/style-validator.js`](../../tests/validation/style-validator.js) | Pattern vietati automatizzati | Dopo ogni modifica HTML |
 | [`docs/design/visual-design-specs.md`](visual-design-specs.md) | Spec visive | Coerenza UI (non copy, ma CTA e gerarchia) |

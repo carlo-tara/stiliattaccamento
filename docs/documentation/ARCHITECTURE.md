@@ -134,7 +134,7 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
   ├── .env.example             # Template variabili ambiente
   ├── pagefind.yml             # Config indicizzazione Pagefind
   ├── CONTRIBUTING.md          # Guida contributori
-  ├── .cursorrules             # Regole AI assistant
+  ├── AGENTS.md             # Regole AI assistant
   ├── STANDARDS.md             # Standard di codice
   ├── SECURITY.md              # Policy sicurezza
   └── [altri file doc root]
@@ -203,7 +203,7 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
   - Build: `inject-search.js` (modal + `data-pagefind-body` su `<main>`);
     `build-search.js` → `public/pagefind/` (ultimo step di `npm run perf`)
   - SEO: indice non crawlato (`Disallow: /pagefind/` in robots.txt)
-  - Playbook: `.cursor/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md`
+  - Playbook: `.agents/skills/seozoom-stiliattaccamento/pagefind-seo-geo.md`
 
 4.5 Moduli JavaScript
   - modules/mappa-dimensions.js: Definizione 5 dimensioni
@@ -278,7 +278,7 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
   - enrich-schema-geo.js: schema GEO, public/llms.txt
   - Configurazione: scripts/seo-config.js (SITE_URL = https://stiliattaccamento.com), scripts/lib/seo-utils.js
   - Comando: npm run seo
-  - Skill progetto L2: .cursor/skills/seozoom-stiliattaccamento/SKILL.md (hub money, import SeoZoom, quick win)
+  - Skill progetto L2: .agents/skills/seozoom-stiliattaccamento/SKILL.md (hub money, import SeoZoom, quick win)
   - Export locali: seo/YYMMDD/ (gitignored); sitemap-enriched.json in root per lista URL export per-URL
 
 7.2 Schema.org Structured Data
@@ -446,7 +446,7 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
   - **OBBLIGATORIO**: Ogni nuova pagina HTML deve includere almeno 2 immagini
   - Prompt in scripts/prompts.json (SOLO pittoriche/visuali, no testo sovraimpresso)
   - Carte tarocchi profili (v2.0.0): 12 file profili-*-tarocchi.webp, full-bleed,
-    no cornici/testo; style file .cursor/illustration-styles/stiliattaccamento-tarocchi.md
+    no cornici/testo; style file .agents/illustration-styles/stiliattaccamento-tarocchi.md
   - Vedi scripts/README.md e scripts/ENV_SETUP.md per dettagli
 
 12.3 Icons
@@ -512,7 +512,7 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
     (tranne nomi file per retrocompatibilità)
   
   Questo garantisce che tutti i contenuti rispettino le linee guida di tono di voce
-  e stile linguistico definite in `.cursorrules` e `CONTRIBUTING.md`.
+  e stile linguistico definite in `AGENTS.md` e `CONTRIBUTING.md`.
 
 14.2.3 Unit and E2E Tests
   - Unit: tests/unit/ (Vitest) — npm test
@@ -635,16 +635,16 @@ Questo documento descrive l'architettura tecnica e concettuale del progetto.
   - API.md: API esterne e integrazioni
   - DEPLOYMENT.md: Guida deploy
   - STANDARD_PROJECT_FILES.md: Riferimento file standard
-  - .cursorrules: Regole AI assistant
+  - AGENTS.md: Regole AI assistant
   - scripts/README.md: Pipeline SEO/performance/immagini
 
 18.2 Documenti Contenuto
   - docs/design/tone-of-voice.md: Guida canonica al tono di voce (copy visibile)
   - docs/design/visual-design-specs.md: Specifiche visuali (Cloud Dancer, componenti)
-  - .cursor/skills/content-voice/: Skill L2 per riscrittura e supervisione copy
-  - .cursor/skills/seozoom-stiliattaccamento/: Skill L2 per SEO/GEO, import SeoZoom, hub money
-  - .cursor/skills/uiux-designer/: Skill L2 per layout, CSS, accessibilita'
-  - .cursor/brands/stiliattaccamento.md: Brand brief sintetico
+  - .agents/skills/content-voice/: Skill L2 per riscrittura e supervisione copy
+  - .agents/skills/seozoom-stiliattaccamento/: Skill L2 per SEO/GEO, import SeoZoom, hub money
+  - .agents/skills/uiux-designer/: Skill L2 per layout, CSS, accessibilita'
+  - .agents/brands/stiliattaccamento.md: Brand brief sintetico
   - docs/: Documenti di specifica (contenuti wiki, approfondimenti)
   - jtbd/: Personas e job stories (user research)
   

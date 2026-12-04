@@ -221,7 +221,7 @@ Termine tecnico accessibile:
 
 ## WikiImage (`.wiki-image`)
 
-Figura standard del sito. **Obbligatorie ≥2 immagini per nuova pagina** (regola `.cursorrules`).
+Figura standard del sito. **Obbligatorie ≥2 immagini per nuova pagina** (regola `AGENTS.md`).
 
 ```html
 <figure class="wiki-image">

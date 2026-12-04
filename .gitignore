@@ -8,10 +8,7 @@
 seo/
 
 # project file
-.cursor/
-docs/
 jtbd/
-.cursorrules
 
 # OS files
 .DS_Store
@@ -91,3 +88,6 @@ public/podcasts/metadata/*.json
 
 #secrets
 stiliattaccamento-analytics-36f80c683eaf.json
+
+#harness gate artifacts (Makefile test-e2e lock/stamp)
+logs/

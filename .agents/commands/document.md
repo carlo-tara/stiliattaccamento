@@ -13,7 +13,7 @@ Standard documentation files remain in the project root:
 - `CONTRIBUTING.md` - Development guidelines
 - `STANDARDS.md` - Code standards
 - `SECURITY.md` - Security policy and vulnerability reporting
-- `.cursorrules` - AI development guidelines
+- `AGENTS.md` - AI development guidelines
 
 ### Extended Documentation (`docs/documentation/`)
 
@@ -34,7 +34,7 @@ Extended documentation files are located in `docs/documentation/`:
    - `CONTRIBUTING.md` - Development guidelines
    - `STANDARDS.md` - Code standards
    - `SECURITY.md` - Security policy
-   - `.cursorrules` - AI development guidelines
+   - `AGENTS.md` - AI development guidelines
 3. Update extended documentation files (`docs/documentation/`) if needed:
    - `ARCHITECTURE.md` - Architecture documentation
    - `API.md` - API documentation
@@ -50,7 +50,7 @@ Extended documentation files are located in `docs/documentation/`:
 - `CONTRIBUTING.md` - Development guidelines
 - `STANDARDS.md` - Code standards
 - `SECURITY.md` - Security policy and vulnerability reporting
-- `.cursorrules` - AI development guidelines
+- `AGENTS.md` - AI development guidelines
 
 ### Extended Documentation (`docs/documentation/`)
 
@@ -67,7 +67,7 @@ Extended documentation files are located in `docs/documentation/`:
 - [ ] CONTRIBUTING.md updated (if needed)
 - [ ] STANDARDS.md updated (if needed)
 - [ ] SECURITY.md updated (if needed)
-- [ ] .cursorrules updated (if needed)
+- [ ] AGENTS.md updated (if needed)
 
 ### Extended Documentation
 - [ ] ARCHITECTURE.md updated (if needed)

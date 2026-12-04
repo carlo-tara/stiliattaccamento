@@ -31,7 +31,7 @@ npm run seo
 
 Configurazione centralizzata in `scripts/seo-config.js` e `scripts/lib/seo-utils.js`.
 
-**Dominio canonico:** `https://stiliattaccamento.com` (unico; non usare `.it`). Workflow SEO/GEO e hub money: `.cursor/skills/seozoom-stiliattaccamento/SKILL.md`.
+**Dominio canonico:** `https://stiliattaccamento.com` (unico; non usare `.it`). Workflow SEO/GEO e hub money: `.agents/skills/seozoom-stiliattaccamento/SKILL.md`.
 
 ---
 
@@ -133,8 +133,8 @@ node scripts/generate-images.js --limit=2 # utile per test
 ### Carte tarocchi (12 profili)
 
 - Asset: `public/images/profili-{stile}-{livello}-tarocchi.webp`
-- Style file: `.cursor/illustration-styles/stiliattaccamento-tarocchi.md`
-- Skill L2: `.cursor/skills/illustrator-stiliattaccamento/SKILL.md`
+- Style file: `.agents/illustration-styles/stiliattaccamento-tarocchi.md`
+- Skill L2: `.agents/skills/illustrator-stiliattaccamento/SKILL.md`
 - **Vincolo:** nessun testo, numeri o cornici nell'immagine; titoli arcana solo in HTML (`figcaption`)
 - **Anti-pattern prompt:** evitare «tarot card», «Marseille style», «card layout» — usare illustrazioni full-bleed verticale
 - Per `position: tarocchi` lo script applica automaticamente style anchor, `negative_prompt`, `prompt_extend: false`, `watermark: false`

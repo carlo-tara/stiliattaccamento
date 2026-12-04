@@ -5,6 +5,16 @@ Tutte le modifiche rilevanti a **content-voice** sono documentate in questo file
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/IT/1.1.0/) e [Semantic Versioning](https://semver.org/lang/it/).
 
 ## [Unreleased]
+## [1.0.7] - 2026-09-15
+
+### Changed
+- DUP cut: sezione humanizer → rimando L1; resta delta reference/validator [sync:safe]
+
+## [1.0.6] - 2026-09-15
+
+### Changed
+- Sync padre: extends-version a-copywriter 1.0.2 → 1.5.2 — pending L1 [sync:review] ereditati, no delta body L2 [sync:safe]
+
 
 ### Added
 ### Changed
@@ -42,7 +52,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/IT/1.1.0/) e 
 
 ### Added
 - Baseline L2: `extends: a-copywriter`, `extends-version: 1.0.1`
-- Brand brief `.cursor/brands/stiliattaccamento.md`
+- Brand brief `.agents/brands/stiliattaccamento.md`
 - Sezioni progetto, path, override workflow e deleghe verso agenti L1
 
 ### Changed
