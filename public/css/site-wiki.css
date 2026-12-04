@@ -63,11 +63,6 @@
   background: transparent;
 }
 
-  color: var(--color-accent-primary);
-  font-weight: 500;
-  text-decoration: none;
-}
-
 /* Blog / archivio approfondimenti */
 .blog-card {
   height: 100%;
