@@ -91,3 +91,7 @@ stiliattaccamento-analytics-36f80c683eaf.json
 
 #harness gate artifacts (Makefile test-e2e lock/stamp)
 logs/
+
+# Python bytecode (scripts L2 skill)
+__pycache__/
+*.pyc
