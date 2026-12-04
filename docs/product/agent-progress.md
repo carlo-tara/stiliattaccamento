@@ -1,0 +1,60 @@
+# Agent progress
+
+---
+
+# Agent progress
+
+- session_id: 2026-09-15-dup-cut-uiux-humanize
+- started: 2026-09-15T17:10:08Z
+- slice: taglio DUP uiux a11y/mobile + humanize ToV (da /sync < 3 path)
+- effort: fast
+- profile: standard
+- ownership: Consumer Delta / L2
+
+## Acceptance
+
+1. uiux-designer: checklist WCAG/mobile → rimando a-uiux; resta delta sito
+2. voice/ToV: humanize body → rimando a-copywriter humanizer; resta delta locale
+3. version patch + CHANGELOG; WTP: verifica/no-op se già snello
+
+## Events (append-only — non riscrivere history)
+
+| ts | phase | event | detail | make_exit |
+|----|-------|-------|--------|-----------|
+| 2026-09-15T17:10:08Z | slice | accepted | DUP cut uiux/humanize liberating+stili (+WTP check) | — |
+| 2026-09-15T17:10:08Z | red | skip | /sync < già classificò DUP greppabile | — |
+| 2026-09-15T17:11:04Z | green | ok | DUP cut uiux/humanize + version bump | 0 |
+| 2026-09-15T17:11:04Z | refactor | skip | taglio solo | — |
+| 2026-09-15T17:11:04Z | ready | gate | consumer L2 updated; WTP no-op | — |
+| 2026-09-15T17:11:04Z | exit | flush | Done; commit nei repo consumer a parte | — |
+
+---
+
+# Agent progress
+
+- session_id: 2026-12-03-bootstrap-harness
+- started: 2026-12-03T12:19:33Z
+- slice: /bootstrap profile standard (a-harness, da hal_gateway)
+- effort: thorough
+- profile: standard
+- ownership: agente Zed / harness-stiliattaccamento L2
+- forked_from: 2026-09-15-dup-cut-uiux-humanize (progress legacy, trapiantato qui)
+
+## Acceptance
+
+1. Makefile Platform API con adattatori reali (vitest/validation/playwright) e guard quiet
+2. Skill L2 `.agents/skills/harness-stiliattaccamento/` + CHANGELOG
+3. `docs/glossary.md` + `docs/bounded-contexts.md`
+4. `docs/product/session-learnings.md`; questo file append-only
+5. `make test-unit` e `make pre-commit` verdi; poi `make ready-for-review`
+
+## Events (append-only — non riscrivere history)
+
+| ts | phase | event | detail | make_exit |
+|----|-------|-------|--------|-----------|
+| 2026-12-03T12:19:33Z | slice | accepted | Makefile, L2 skill, glossario, BC, learnings, .gitignore logs/ | — |
+| 2026-12-03T15:12:00Z | green | gate | test-unit 123/123; pre-commit; check-seo 61 pagine | 0 |
+| 2026-12-03T15:13:00Z | green | fix | pages-wiki.css: rimossa graffa/props orfane (+ rigenerati site-wiki*.css) → test-int verde | 0 |
+| 2026-12-03T15:16:00Z | stuck | env | test-e2e: :8090 occupata da AQ MiniApp (reuseExistingServer) + firefox/webkit non installati | 1 |
+| 2026-12-04T00:30:00Z | refactor | ok | sedi allineate al canone HAL: L2 in `.agents/skills/`, product in `docs/product/`; zero riferimenti legacy (richiesta owner) | — |
+| 2026-12-04T00:33:00Z | exit | flush | reason: done (gate e2e blocked da ambiente, documentato in L2 §prerequisiti) | — |
