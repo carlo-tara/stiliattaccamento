@@ -65,3 +65,4 @@
 | 2026-12-04T05:52:00Z | red | attempt | RED via run reale (tag duplicati); test scritto dopo (vedi green) | — |
 | 2026-12-04T05:56:00Z | green | attempt | guardia sui tag + exports/gate main; unit 3/3, suite 126/126; run reale senza deriva | 0 |
 | 2026-12-04T05:58:00Z | ready | gate | freeze + changelog + bump L2 1.1.0 | 0 |
+| 2026-12-04T14:44:01Z | exit | flush | sweep cascata: 23 re-pin [sync:safe] in 11 repo (stili L2 in a6230a2, push ok); gateway cascade assorbita nel commit 2705592 di sessione parallela (verificato: albero HEAD ha pin 1.17.3, changelog figli, batch note L0, toth-index rigenerato); restano 3 catene flaggate: WTP_App harness-wtp+b2b-explorer (file sporchi sessione parallela), pickwaise harness-pickwaise (range a-harness 1.10.2→1.11.8 con breaking, review owner) | 0 |
