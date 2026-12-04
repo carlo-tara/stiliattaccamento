@@ -1,5 +1,11 @@
 # Changelog — harness-stiliattaccamento (L2)
 
+## [1.2.1] - 2026-12-04
+
+### Changed
+
+- Sync selettivo [sync:safe]: re-pin `extends-version` 1.11.7→1.11.8 (delta del padre: solo re-pin cascata L0 1.17.3 o voci additive/safe nel range, body della L2 invariato — regola 4 di `agent-versioning.md`). Bump patch.
+
 ## [1.2.0] - 2026-12-04
 
 ### Fixed

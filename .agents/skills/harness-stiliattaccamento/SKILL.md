@@ -1,8 +1,8 @@
 ---
 name: harness-stiliattaccamento
 extends: a-harness
-version: 1.2.0
-extends-version: 1.11.7
+version: 1.2.1
+extends-version: 1.11.8
 description: >-
   Delta harness per Stili di Attaccamento: target Makefile reali dello stack
   (vitest, validation, playwright, perf), waiver dual-canon e lint, percorsi

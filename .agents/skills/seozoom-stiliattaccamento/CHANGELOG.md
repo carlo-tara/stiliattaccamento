@@ -4,6 +4,12 @@ Tutte le modifiche rilevanti a **seozoom-stiliattaccamento** sono documentate in
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/IT/1.1.0/) e [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.1.3] - 2026-12-04
+
+### Changed
+
+- Sync selettivo [sync:safe]: re-pin `extends-version` 1.8.6→1.10.14 (delta del padre: solo re-pin cascata L0 1.17.3 o voci additive/safe nel range, body della L2 invariato — regola 4 di `agent-versioning.md`). Bump patch.
+
 ## [Unreleased]
 ## [1.1.2] - 2026-09-15
 

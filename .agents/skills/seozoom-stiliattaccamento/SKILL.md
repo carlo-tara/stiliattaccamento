@@ -1,8 +1,8 @@
 ---
 name: seozoom-stiliattaccamento
 extends: a-seozoom
-version: 1.1.2
-extends-version: 1.8.6
+version: 1.1.3
+extends-version: 1.10.14
 description: >-
   SEO/GEO per Stili di Attaccamento — eredita a-seozoom; path export, hub money,
   quick win quando non in SERP, Pagefind ricerca on-site, limiti import SeoZoom

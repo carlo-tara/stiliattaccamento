@@ -1,8 +1,8 @@
 ---
 name: content-voice
 extends: a-copywriter
-version: 1.0.7
-extends-version: 1.5.2
+version: 1.0.8
+extends-version: 1.7.12
 description: >-
   Riscrive e supervisiona i contenuti HTML/MD del sito Stili di Attaccamento
   secondo tono, stile e accuratezza concettuale. Usa quando l'utente chiede di
