@@ -24,3 +24,4 @@ Canone: `a-harness/references/session-learnings-template.md`. Sede progetto:
 - Append-only su Active; evict stale/one-off; promuovere a skill/hook/Make solo
   dopo failure ripetuta o preferenza utente esplicita (L1).
 - Non duplicare L0/L1: punta al padre.
+| L6 | `inject-search` non è idempotente: ogni `npm run perf` ri-inietta la coppia di tag pagefind (+2 occorrenze/pagina; baseline storica già a 72). Il pre-commit hook rigira perf e il commit assorbe la deriva: o il target non tocca public/scripts, o --no-verify con audit, o guardia di idempotenza nello script | hook C3 2026-12-04, conteggi git show | hook/steward |

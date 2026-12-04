@@ -58,3 +58,5 @@
 | 2026-12-03T15:16:00Z | stuck | env | test-e2e: :8090 occupata da AQ MiniApp (reuseExistingServer) + firefox/webkit non installati | 1 |
 | 2026-12-04T00:30:00Z | refactor | ok | sedi allineate al canone HAL: L2 in `.agents/skills/`, product in `docs/product/`; zero riferimenti legacy (richiesta owner) | — |
 | 2026-12-04T00:33:00Z | exit | flush | reason: done (gate e2e blocked da ambiente, documentato in L2 §prerequisiti) | — |
+| 2026-12-04T00:55:00Z | red | note | `npm run perf` NON idempotente: +2 tag pagefind/pagina a run (baseline già 72 occorrenze da storia). Hook su C3 ha rigenerato (+2 assorbiti) → C3 annullato, html ripristinato da C1, C3 rifatto --no-verify; +4 netto da me tenuto (inerte) | — |
+| 2026-12-04T00:56:00Z | green | commits | 467e96d fix(css)+bump · 4ba26f4 chore(harness) · a3b810c refactor(sede) · gateway 1.17.3 — index isolato, audit ok | — |

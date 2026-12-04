@@ -35,3 +35,13 @@ feature di prodotto. Canone: `a-harness/references/harness-changelog-template.md
 ### Notes
 - Freeze list non creata: profilo `creator`, solo via `/steward`.
 - Prossimo passo consigliato: `/steward` audit iniziale.
+
+## [Unreleased] - follow-up commit
+
+### Notes
+- `scripts/inject-search.js` non è idempotente: ogni `npm run perf` ri-inietta la
+  coppia di tag pagefind (+2 occorrenze/pagina; baseline storica già 72, non bonificata
+  in questo bootstrap). Conseguenza pratica: il pre-commit hook (che rigira perf su
+  public/scripts) fa derivare gli HTML in commit che toccano anche `scripts/`.
+- Candidato `/steward`: guardia di idempotenza nell'iniettore; eventuale dedup
+  degli HTML (decisione owner, tocca 61 file).
