@@ -1919,6 +1919,7 @@ footer,
   background: var(--color-bg-tertiary);
   outline: none;
   -webkit-appearance: none;
+  appearance: none;
   touch-action: manipulation;
 }
 
